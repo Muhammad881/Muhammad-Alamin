@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-primary: #22c55e;
+  --color-brand-secondary: #1e293b;
+  
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-200 antialiased selection:bg-brand-primary selection:text-slate-950;
+  }
+}
+
+.glass {
+  @apply bg-slate-900/50 backdrop-blur-xl border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-br from-white to-slate-400 bg-clip-text text-transparent;
+}
+
+.text-brand-gradient {
+  @apply bg-gradient-to-br from-brand-primary to-emerald-400 bg-clip-text text-transparent;
+}
